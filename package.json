@@ -1,7 +1,7 @@
 {
-  "name": "rich-report-bot",
+  "name": "Doo-Autorepp-bot",
   "version": "4.0.0",
-  "description": "Rich Auto Report Bot + Fix Red + Coin System",
+  "description": "Doo Auto Report Bot",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
