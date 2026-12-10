@@ -1,0 +1,15 @@
+{
+  "name": "rich-report-bot",
+  "version": "4.0.0",
+  "description": "Rich Auto Report Bot + Fix Red + Coin System",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "imapflow": "^1.0.0",
+    "node-telegram-bot-api": "^0.64.0",
+    "qrcode": "^1.5.4"
+  }
+}
