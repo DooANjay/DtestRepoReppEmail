@@ -1,57 +1,49 @@
 module.exports = {
     // ==== OWNER ====
-    OWNER_ID: '7314386813',
-    OWNER_NAME: 'Rich',
-    OWNER_USERNAME: '@XRICHOFFC',
-    OWNER_LINK: 'https://t.me/xrichoffc',
-    DEVELOPER_NAME: 'XRICHOFFC',
-    DEVELOPER_LINK: 'https://t.me/XRICHOFFC',
-    STORAN_LABEL_LINK: 'https://t.me/AllTestiLabelRich',
-    // ==== TOKEN BOT (WAJIB match sama database github) ====
-    TOKEN: 'TOKEN_BOT',
-    BOT_USERNAME: 'Richfr_bot',
+    OWNER_ID: process.env.OWNER_ID || '',
+    OWNER_NAME: process.env.OWNER_NAME || '',
+    OWNER_USERNAME: process.env.OWNER_USERNAME || '',
+    OWNER_LINK: process.env.OWNER_LINK || '',
+    DEVELOPER_NAME: process.env.DEVELOPER_NAME || '',
+    DEVELOPER_LINK: process.env.DEVELOPER_LINK || '',
+    STORAN_LABEL_LINK: process.env.STORAN_LABEL_LINK || '',
+
+    // ==== TOKEN BOT ====
+    TOKEN: process.env.TOKEN || '',
+    BOT_USERNAME: process.env.BOT_USERNAME || '',
 
     // ==== TAMPILAN ====
-    BANNER_URL: 'https://i.top4top.io/p_3965m5w331.jpg',
-    MENU_PHOTO_URL: 'https://i.top4top.io/p_3965m5w331.jpg',
-    // Opsional: isi URL HTTPS foto ketiga untuk slideshow dashboard.
-    MENU_SLIDESHOW_PHOTO_3: '',
-    SUBJECT_URL: 'https://i.top4top.io/p_3965m5w331.jpg',
-    BODY_URL: 'https://i.top4top.io/p_3965m5w331.jpg',
-    
+    BANNER_URL: process.env.BANNER_URL || '',
+    MENU_PHOTO_URL: process.env.MENU_PHOTO_URL || '',
+    MENU_SLIDESHOW_PHOTO_3: process.env.MENU_SLIDESHOW_PHOTO_3 || '',
+    SUBJECT_URL: process.env.SUBJECT_URL || '',
+    BODY_URL: process.env.BODY_URL || '',
 
     // ==== CHANNEL & GROUP ====
-    CHANNELS: ['@WaysRich', '@XTX_Information'],
-    GROUPS: ['@XTX_Tr4sh', '@MurtagRich'],
+    // Di Railway, isi dipisah koma jika lebih dari satu (contoh: @channel1,@channel2)
+    CHANNELS: process.env.CHANNELS ? process.env.CHANNELS.split(',').map(s => s.trim()) : [],
+    GROUPS: process.env.GROUPS ? process.env.GROUPS.split(',').map(s => s.trim()) : [],
 
     // ==== API ====
-    API_URL: 'API_REPORT',
-    API_KEY: 'API_KEY',
+    API_URL: process.env.API_URL || '',
+    API_KEY: process.env.API_KEY || '',
 
-    // ==== BUATQRIS OPEN API (isi dari dashboard BuatQris) ====
-    //WEBSITE: app.buatqris.site
-    BUATQRIS_ACCOUNT_ID: '',
-    BUATQRIS_SECRET_TOKEN: '',
-    BUATQRIS_SIGNING_SECRET: '',
-    // URL webhook publik bot (opsional; perlu endpoint HTTPS yang aktif)
-    //👇 KOSONGIN AJA
-    BUATQRIS_CALLBACK_URL: '',
-    
+    // ==== BUATQRIS OPEN API ====
+    BUATQRIS_ACCOUNT_ID: process.env.BUATQRIS_ACCOUNT_ID || '',
+    BUATQRIS_SECRET_TOKEN: process.env.BUATQRIS_SECRET_TOKEN || '',
+    BUATQRIS_SIGNING_SECRET: process.env.BUATQRIS_SIGNING_SECRET || '',
+    BUATQRIS_CALLBACK_URL: process.env.BUATQRIS_CALLBACK_URL || '',
+
     // ==== AUDIO DASHBOARD ====
-    AUDIO_URL: 'https://yawning-aqua-a0ns0yvi.edgeone.dev', 
+    AUDIO_URL: process.env.AUDIO_URL || '',
 
     // ==== MAINTENANCE & SYSTEM LOG ====
-    // Nilai ini dipakai sebagai default saat database system belum memiliki setting.
-    // Setelah diubah melalui /maintenance, status terbaru disimpan di database.
-    MAINTENANCE_ENABLED: false,
-    MAINTENANCE_REASON: 'Bot sedang dalam pemeliharaan untuk peningkatan layanan.',
-    // Opsional: kosong = bot tidak mengirim log; isi salah satu untuk mengaktifkan log.
-    // Gunakan ID grup (contoh: -1001234567890) atau username publik (contoh: @xtx_log).
-    // KOSONGIN JUGA GPP
-    LOG_CHAT_ID: '-1004294360676',
-    LOG_CHAT_USERNAME: '@MurtagRich',
+    MAINTENANCE_ENABLED: process.env.MAINTENANCE_ENABLED === 'true',
+    MAINTENANCE_REASON: process.env.MAINTENANCE_REASON || 'Bot sedang dalam pemeliharaan untuk peningkatan layanan.',
+    LOG_CHAT_ID: process.env.LOG_CHAT_ID || '',
+    LOG_CHAT_USERNAME: process.env.LOG_CHAT_USERNAME || '',
 
     // ==== EKONOMI ====
-    FIXRED_COST: 1,
-    REFERRAL_REWARD: 5
+    FIXRED_COST: Number(process.env.FIXRED_COST) || 1,
+    REFERRAL_REWARD: Number(process.env.REFERRAL_REWARD) || 5
 };
